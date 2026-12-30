@@ -30,7 +30,8 @@ ENV PIP_NO_CACHE_DIR=1 \
 
 HEALTHCHECK --interval=30s CMD ansible --version
 
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache \
     python3 py3-pip ca-certificates openssh-client git \
     sshpass rsync gnupg curl jq \
     && python3 -m venv "${VIRTUAL_ENV}" \
